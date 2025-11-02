@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  annotations:
+    openshift.io/description: "Remediation Testing"
+    openshift.io/display-name: "Remediation Testing"
+    openshift.io/requester: admin
+  labels:
+    kubernetes.io/metadata.name: remediate-test
+  name: test
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: cpu-quota
+spec:
+  hard:
+    requests.cpu: "100m"
+    limits.cpu: "100m"
